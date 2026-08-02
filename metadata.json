@@ -1,0 +1,6 @@
+{
+  "name": "Playbook de Reseteo Celular Nocturno™",
+  "description": "El Método de 7 Pasos para Despertar con una Piel Radiante, Reparar tu Ciclo de Cortisol y Eliminar la Fatiga Crónica",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

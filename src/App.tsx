@@ -90,16 +90,16 @@ export default function App() {
               <div className="p-4 bg-gradient-to-br from-amber-950/40 to-stone-950 rounded-2xl border border-amber-800/30 text-xs text-amber-200/90 space-y-2">
                 <div className="flex items-center space-x-1.5 font-bold text-amber-300">
                   <Sparkles className="w-4 h-4" />
-                  <span>Dra. Céfiro AI Integrada</span>
+                  <span>Autor: Carlos Arturo Diaz Donato</span>
                 </div>
                 <p className="text-[11px] leading-relaxed text-stone-300">
-                  ¿Tienes alguna duda sobre tu piel o cómo adaptar un paso? Pregúntale a nuestra mentora clínica.
+                  ¿Tienes alguna duda sobre tu piel o cómo adaptar un paso? Pregúntale a nuestro mentor.
                 </p>
                 <button
                   onClick={() => setIsAiOpen(true)}
                   className="w-full py-2 bg-amber-600 hover:bg-amber-500 text-stone-950 font-extrabold rounded-xl transition-colors text-center text-[11px]"
                 >
-                  Consultar con la Dra. Céfiro AI
+                  Consultar con Carlos Arturo Diaz Donato
                 </button>
               </div>
             </aside>

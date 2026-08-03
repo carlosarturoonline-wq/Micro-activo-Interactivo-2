@@ -21,7 +21,7 @@ export const AiConsultantModal: React.FC<AiConsultantModalProps> = ({
     {
       role: 'assistant',
       content:
-        '¡Hola! Soy la Dra. Céfiro, tu mentora en Biología Cutánea y Reseteo Circadiano. ¿En qué puedo guiarte hoy sobre tu piel, el protocolo de cortisol o tu rutina de descanso?',
+        '¡Hola! Soy Carlos Arturo Diaz Donato, autor de Céfiro Bio-Piel y tu mentor en Biología Cutánea y Reseteo Circadiano. ¿En qué puedo guiarte hoy sobre tu piel, el protocolo de cortisol o tu rutina de descanso?',
     },
   ]);
   const [input, setInput] = useState('');
@@ -85,13 +85,13 @@ export const AiConsultantModal: React.FC<AiConsultantModalProps> = ({
             </div>
             <div>
               <h3 className="font-bold text-white text-sm sm:text-base flex items-center space-x-1.5">
-                <span>Dra. Céfiro AI</span>
+                <span>Autor: Carlos Arturo Diaz Donato</span>
                 <span className="text-[10px] px-2 py-0.5 bg-amber-500/20 text-amber-300 rounded-full border border-amber-500/30">
                   Gemini 3.6 Flash
                 </span>
               </h3>
               <p className="text-[11px] text-stone-400">
-                Asistente en Biología Cutánea Nocturna y Ritmo Circadiano
+                Autor y Mentor en Biología Cutánea Nocturna y Ritmo Circadiano
               </p>
             </div>
           </div>
@@ -140,7 +140,7 @@ export const AiConsultantModal: React.FC<AiConsultantModalProps> = ({
           {loading && (
             <div className="flex items-center space-x-2 text-xs text-amber-300 p-2">
               <Loader2 className="w-4 h-4 animate-spin text-amber-400" />
-              <span>Dra. Céfiro evaluando tu consulta fisiológica...</span>
+              <span>Carlos Arturo Diaz Donato evaluando tu consulta fisiológica...</span>
             </div>
           )}
         </div>

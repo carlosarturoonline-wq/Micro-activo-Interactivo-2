@@ -41,10 +41,10 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="flex items-center space-x-2 shrink-0">
             <button
               onClick={onOpenAi}
-              className="flex items-center space-x-2 px-4 py-2 bg-stone-900 hover:bg-stone-800 text-[#A2B9A6] rounded-xl text-xs font-bold transition-all border border-[#A2B9A6]/30 shadow-sm"
+              className="flex items-center space-x-2 px-3.5 py-2 bg-stone-900 hover:bg-stone-800 text-[#A2B9A6] rounded-xl text-xs font-bold transition-all border border-[#A2B9A6]/30 shadow-sm"
             >
               <Bot className="w-4 h-4 text-[#A2B9A6]" />
-              <span>Dra. Céfiro AI</span>
+              <span>Autor: Carlos Arturo Diaz Donato</span>
             </button>
           </div>
         </div>

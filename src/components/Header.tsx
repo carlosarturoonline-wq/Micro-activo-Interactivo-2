@@ -5,13 +5,17 @@ import {
   HeartHandshake,
   CheckSquare,
   Bot,
-  ShieldCheck
+  ShieldCheck,
+  Utensils,
+  CalendarCheck
 } from 'lucide-react';
 import { CefiroLogo } from './CefiroLogo';
 
+export type NavTab = 'playbook' | 'bono1' | 'bono2' | 'quiz' | 'timer' | 'plan' | 'final';
+
 interface HeaderProps {
-  activeTab: 'playbook' | 'quiz' | 'timer' | 'plan' | 'final';
-  setActiveTab: (tab: 'playbook' | 'quiz' | 'timer' | 'plan' | 'final') => void;
+  activeTab: NavTab;
+  setActiveTab: (tab: NavTab) => void;
   onOpenAi: () => void;
 }
 
@@ -49,69 +53,116 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </div>
 
-        {/* Navigation Tabs */}
-        <nav className="flex items-center space-x-1 sm:space-x-2 pt-3 overflow-x-auto text-xs font-bold scrollbar-none">
-          <button
-            onClick={() => setActiveTab('playbook')}
-            className={`flex items-center space-x-2 px-4 py-2 rounded-xl transition-all whitespace-nowrap ${
-              activeTab === 'playbook'
-                ? 'bg-amber-500 text-stone-950 font-black shadow'
-                : 'text-stone-300 hover:bg-stone-900 hover:text-white'
-            }`}
-          >
-            <BookOpen className="w-4 h-4" />
-            <span>Los 7 Pasos del Playbook</span>
-          </button>
+        {/* Primary Navigation Tabs */}
+        <div className="pt-3 space-y-2">
+          {/* Top Level 3 Main Sections */}
+          <nav className="flex items-center space-x-2 overflow-x-auto text-xs font-bold scrollbar-none pb-1">
+            <button
+              onClick={() => setActiveTab('playbook')}
+              className={`flex items-center space-x-2 px-4 py-2.5 rounded-xl transition-all whitespace-nowrap cursor-pointer ${
+                activeTab === 'playbook' || activeTab === 'quiz' || activeTab === 'timer' || activeTab === 'plan' || activeTab === 'final'
+                  ? 'bg-[#A2B9A6] text-stone-950 font-black shadow-lg ring-2 ring-[#A2B9A6]/30'
+                  : 'bg-stone-900 text-stone-300 hover:bg-stone-800 hover:text-white border border-stone-800'
+              }`}
+            >
+              <BookOpen className="w-4 h-4" />
+              <span>📖 Playbook Principal (7 Pasos)</span>
+            </button>
 
-          <button
-            onClick={() => setActiveTab('quiz')}
-            className={`flex items-center space-x-2 px-4 py-2 rounded-xl transition-all whitespace-nowrap ${
-              activeTab === 'quiz'
-                ? 'bg-amber-500 text-stone-950 font-black shadow'
-                : 'text-stone-300 hover:bg-stone-900 hover:text-white'
-            }`}
-          >
-            <Sparkles className="w-4 h-4" />
-            <span>Test Diagnóstico Cortisol</span>
-          </button>
+            <button
+              onClick={() => setActiveTab('bono1')}
+              className={`flex items-center space-x-2 px-4 py-2.5 rounded-xl transition-all whitespace-nowrap cursor-pointer ${
+                activeTab === 'bono1'
+                  ? 'bg-amber-500 text-stone-950 font-black shadow-lg ring-2 ring-amber-500/30'
+                  : 'bg-stone-900 text-stone-300 hover:bg-stone-800 hover:text-white border border-stone-800'
+              }`}
+            >
+              <Utensils className="w-4 h-4" />
+              <span>🥗 Bono #1: Menú Nocturno Anti-Inflamatorio</span>
+            </button>
 
-          <button
-            onClick={() => setActiveTab('timer')}
-            className={`flex items-center space-x-2 px-4 py-2 rounded-xl transition-all whitespace-nowrap ${
-              activeTab === 'timer'
-                ? 'bg-amber-500 text-stone-950 font-black shadow'
-                : 'text-stone-300 hover:bg-stone-900 hover:text-white'
-            }`}
-          >
-            <HeartHandshake className="w-4 h-4" />
-            <span>Timer Drenaje 15 min</span>
-          </button>
+            <button
+              onClick={() => setActiveTab('bono2')}
+              className={`flex items-center space-x-2 px-4 py-2.5 rounded-xl transition-all whitespace-nowrap cursor-pointer ${
+                activeTab === 'bono2'
+                  ? 'bg-emerald-500 text-stone-950 font-black shadow-lg ring-2 ring-emerald-500/30'
+                  : 'bg-stone-900 text-stone-300 hover:bg-stone-800 hover:text-white border border-stone-800'
+              }`}
+            >
+              <CalendarCheck className="w-4 h-4" />
+              <span>📊 Bono #2: Checklist de Hábitos a 90 Días</span>
+            </button>
+          </nav>
 
-          <button
-            onClick={() => setActiveTab('plan')}
-            className={`flex items-center space-x-2 px-4 py-2 rounded-xl transition-all whitespace-nowrap ${
-              activeTab === 'plan'
-                ? 'bg-amber-500 text-stone-950 font-black shadow'
-                : 'text-stone-300 hover:bg-stone-900 hover:text-white'
-            }`}
-          >
-            <CheckSquare className="w-4 h-4" />
-            <span>Plan de Acción (7 Días)</span>
-          </button>
+          {/* Secondary Sub-Tool Pills when Playbook area is active */}
+          {(activeTab === 'playbook' || activeTab === 'quiz' || activeTab === 'timer' || activeTab === 'plan' || activeTab === 'final') && (
+            <div className="flex items-center space-x-1 sm:space-x-2 pt-1 border-t border-stone-800/60 overflow-x-auto text-[11px] font-semibold scrollbar-none">
+              <span className="text-stone-400 uppercase text-[10px] font-bold px-1 hidden sm:inline">Herramientas:</span>
+              
+              <button
+                onClick={() => setActiveTab('playbook')}
+                className={`flex items-center space-x-1.5 px-3 py-1 rounded-lg transition-all whitespace-nowrap ${
+                  activeTab === 'playbook'
+                    ? 'bg-stone-800 text-[#A2B9A6] font-bold border border-[#A2B9A6]/30'
+                    : 'text-stone-400 hover:bg-stone-900 hover:text-stone-200'
+                }`}
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                <span>Pasos 1-7</span>
+              </button>
 
-          <button
-            onClick={() => setActiveTab('final')}
-            className={`flex items-center space-x-2 px-4 py-2 rounded-xl transition-all whitespace-nowrap ${
-              activeTab === 'final'
-                ? 'bg-amber-500 text-stone-950 font-black shadow'
-                : 'text-stone-300 hover:bg-stone-900 hover:text-white'
-            }`}
-          >
-            <ShieldCheck className="w-4 h-4" />
-            <span>Errores, Apps & Referencias</span>
-          </button>
-        </nav>
+              <button
+                onClick={() => setActiveTab('quiz')}
+                className={`flex items-center space-x-1.5 px-3 py-1 rounded-lg transition-all whitespace-nowrap ${
+                  activeTab === 'quiz'
+                    ? 'bg-stone-800 text-amber-400 font-bold border border-amber-500/30'
+                    : 'text-stone-400 hover:bg-stone-900 hover:text-stone-200'
+                }`}
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Test Cortisol</span>
+              </button>
+
+              <button
+                onClick={() => setActiveTab('timer')}
+                className={`flex items-center space-x-1.5 px-3 py-1 rounded-lg transition-all whitespace-nowrap ${
+                  activeTab === 'timer'
+                    ? 'bg-stone-800 text-amber-400 font-bold border border-amber-500/30'
+                    : 'text-stone-400 hover:bg-stone-900 hover:text-stone-200'
+                }`}
+              >
+                <HeartHandshake className="w-3.5 h-3.5" />
+                <span>Timer 15m</span>
+              </button>
+
+              <button
+                onClick={() => setActiveTab('plan')}
+                className={`flex items-center space-x-1.5 px-3 py-1 rounded-lg transition-all whitespace-nowrap ${
+                  activeTab === 'plan'
+                    ? 'bg-stone-800 text-amber-400 font-bold border border-amber-500/30'
+                    : 'text-stone-400 hover:bg-stone-900 hover:text-stone-200'
+                }`}
+              >
+                <CheckSquare className="w-3.5 h-3.5" />
+                <span>Plan 7 Días</span>
+              </button>
+
+              <button
+                onClick={() => setActiveTab('final')}
+                className={`flex items-center space-x-1.5 px-3 py-1 rounded-lg transition-all whitespace-nowrap ${
+                  activeTab === 'final'
+                    ? 'bg-stone-800 text-amber-400 font-bold border border-amber-500/30'
+                    : 'text-stone-400 hover:bg-stone-900 hover:text-stone-200'
+                }`}
+              >
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>Errores & Apps</span>
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </header>
   );
 };
+

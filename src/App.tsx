@@ -1,16 +1,18 @@
 import React, { useState } from 'react';
 import { PLAYBOOK_STEPS } from './data/playbookData';
-import { Header } from './components/Header';
+import { Header, NavTab } from './components/Header';
 import { StepDetail } from './components/StepDetail';
 import { CircadianQuiz } from './components/CircadianQuiz';
 import { LymphaticTimer } from './components/LymphaticTimer';
 import { ActionPlanTracker } from './components/ActionPlanTracker';
 import { FinalSections } from './components/FinalSections';
+import { AntiInflammatoryMenuBono } from './components/AntiInflammatoryMenuBono';
+import { HabitsChecklistBono } from './components/HabitsChecklistBono';
 import { AiConsultantModal } from './components/AiConsultantModal';
-import { BookOpen, ChevronRight, Sparkles, HeartHandshake, Calendar, ShieldCheck, CheckCircle, Flame } from 'lucide-react';
+import { BookOpen, ChevronRight, Sparkles } from 'lucide-react';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'playbook' | 'quiz' | 'timer' | 'plan' | 'final'>('playbook');
+  const [activeTab, setActiveTab] = useState<NavTab>('playbook');
   const [selectedStepId, setSelectedStepId] = useState<number>(1);
   const [isAiOpen, setIsAiOpen] = useState(false);
 
@@ -30,10 +32,10 @@ export default function App() {
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-stone-400">
           <div className="flex items-center space-x-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400" />
-            <span>Infoproducto Digital de Ticket Bajo ($21 USD) • Guía de Implementación Directa</span>
+            <span>Céfiro Bio-Piel • Ecosistema Digital Unificado</span>
           </div>
           <div className="flex items-center space-x-4">
-            <span>Mujeres 28 - 45 años</span>
+            <span>Playbook Principal + 2 Bonos Exclusivos</span>
             <span className="hidden sm:inline">•</span>
             <span className="hidden sm:inline">Sin cremas costosas ni tratamientos invasivos</span>
           </div>
@@ -59,7 +61,7 @@ export default function App() {
                       <button
                         key={step.id}
                         onClick={() => setSelectedStepId(step.id)}
-                        className={`w-full text-left p-3 rounded-xl text-xs font-medium transition-all flex items-center justify-between group ${
+                        className={`w-full text-left p-3 rounded-xl text-xs font-medium transition-all flex items-center justify-between group cursor-pointer ${
                           isSelected
                             ? 'bg-amber-500 text-stone-950 font-extrabold shadow-md'
                             : 'bg-stone-900/80 hover:bg-stone-800 text-stone-300 hover:text-white border border-stone-800'
@@ -97,7 +99,7 @@ export default function App() {
                 </p>
                 <button
                   onClick={() => setIsAiOpen(true)}
-                  className="w-full py-2 bg-amber-600 hover:bg-amber-500 text-stone-950 font-extrabold rounded-xl transition-colors text-center text-[11px]"
+                  className="w-full py-2 bg-amber-600 hover:bg-amber-500 text-stone-950 font-extrabold rounded-xl transition-colors text-center text-[11px] cursor-pointer"
                 >
                   Consultar con Carlos Arturo Diaz Donato
                 </button>
@@ -114,6 +116,10 @@ export default function App() {
             </div>
           </div>
         )}
+
+        {activeTab === 'bono1' && <AntiInflammatoryMenuBono />}
+
+        {activeTab === 'bono2' && <HabitsChecklistBono />}
 
         {activeTab === 'quiz' && <CircadianQuiz />}
 
